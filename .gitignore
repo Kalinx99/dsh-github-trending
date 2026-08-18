@@ -1,2 +1,9 @@
 node_modules/
 *.tmp-*
+
+# Local development and verification artifacts
+.codex-change/
+.edge-tmp/
+card-test.html
+card-test.png
+ui-report.png

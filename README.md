@@ -1,5 +1,7 @@
 # dsh-github-trending
 
+[![DSH Plugin](https://img.shields.io/badge/topic-dsh--plugin-7c3aed)](https://github.com/topics/dsh-plugin) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 GitHub 每日热榜悬浮卡片（DSH 插件）。抓取 `github.com/trending` 前 10 项目，
 悬浮卡片可点开/关闭：**缩小态在前十名内自动轮播，展开态是完整排行榜，
 点击任一项目进入详情页查看 Star 数、简介和 README 摘要**。每日统计默认展示
@@ -21,12 +23,12 @@ GitHub 每日热榜悬浮卡片（DSH 插件）。抓取 `github.com/trending` �
 
 ## 安装
 
-1. 将本目录加入 DSH 配置（与 `dsh-wsl` 相同的方式）：
+1. 将 GitHub 仓库加入 DSH 配置：
 
    `~/.dsh/profiles/web/package.json`：
    ```jsonc
    "dependencies": {
-     "dsh-github-trending": "file:G:/Tools/AI/dsh-plugins/dsh-github-trending"
+     "dsh-github-trending": "github:Kalinx99/dsh-github-trending#master"
    },
    "dsh": { "profile": { "bundles": [ "dsh-github-trending" ] } }
    ```
@@ -38,7 +40,7 @@ GitHub 每日热榜悬浮卡片（DSH 插件）。抓取 `github.com/trending` �
          name: 'dsh-github-trending'
    ```
 
-2. 在 profile 目录执行 `corepack pnpm install`（或通过 DSH 插件页安装本地包）。
+2. 在 profile 目录执行 `corepack pnpm install`。本地开发时也可将依赖值换成 `file:G:/Tools/AI/dsh-plugins/dsh-github-trending`。
 3. 重启 DSH。右下角会出现 🔥 悬浮卡片。
 
 ## 架构
@@ -86,6 +88,6 @@ lib/
 ## 测试
 
 ```bash
-node --test test/parser.test.mjs test/store.test.mjs   # 离线单测
-node --test test/smoke-live.mjs                        # 真机抓取冒烟测试
+npm test                                             # 全部离线单测
+node --test test/smoke-live.mjs                      # 真机抓取冒烟测试（可选）
 ```

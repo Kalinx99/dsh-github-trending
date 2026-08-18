@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-trending",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "GitHub 每日热榜悬浮卡片：抓取 github.com/trending 前 10，默认展示前一日最终排名，缩小态轮播、展开可查看各项目 Star/简介/README，并提供 github_trending 模型工具。",
   "type": "module",
@@ -10,6 +10,11 @@
     "./client": "./lib/client.js",
     "./package.json": "./package.json"
   },
+  "files": [
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test \"test/*.test.mjs\""
   },
@@ -25,6 +30,19 @@
     "@deepseek-ai/cordis": "^4.0.1",
     "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.6",
     "@deepseek-ai/dsh-tools": "^0.1.0-rc.6"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "github-trending"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kalinx99/dsh-github-trending.git"
+  },
+  "homepage": "https://github.com/Kalinx99/dsh-github-trending#readme",
+  "bugs": {
+    "url": "https://github.com/Kalinx99/dsh-github-trending/issues"
   },
   "license": "MIT"
 }
